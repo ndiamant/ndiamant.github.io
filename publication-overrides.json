@@ -1,0 +1,231 @@
+{
+  "selected": [
+    "diamantMMD2026",
+    "schwammleSMFnetRevealsPrinciples2026",
+    "shenDeepEVFI2025",
+    "smithCalibration2026",
+    "heimbergCellAtlasFoundation2025",
+    "diamantConformalizedDeepSplines2024",
+    "diamantImprovingGraphGeneration2023"
+  ],
+  "venues": {
+    "Nat Commun": "Nature Communications",
+    "Nat Biotechnol": "Nature Biotechnology",
+    "Nat Methods": "Nature Methods",
+    "npj Digit. Med.": "npj Digital Medicine",
+    "Eur. J. Prev. Cardiol.": "European Journal of Preventive Cardiology",
+    "Proceedings of The 27th International Conference on Artificial Intelligence and Statistics": "AISTATS",
+    "Proceedings of the 40th International Conference on Machine Learning": "ICML",
+    "ICLR 2023 - Machine Learning for Drug Discovery Workshop": "ICLR workshop on Machine Learning for Drug Discovery",
+    "ICLR 2024 Workshop on Machine Learning for Genomics Explorations": "ICLR workshop on Machine Learning for Genomics Explorations",
+    "NeurIPS 2022 AI for Science: Progress and Promises": "NeurIPS workshop on AI for Science: Progress and Promises",
+    "NeurIPS 2022 First Table Representation Workshop": "NeurIPS workshop on Table Representation Learning"
+  },
+  "corrections": {
+    "schwammleSMFnetRevealsPrinciples2026": {
+      "match_title": "SMFnet Reveals Principles of Combinatorial Transcription Factor Assembly",
+      "match_doi": "",
+      "title": "SMFNet reveals principles of combinatorial transcription factor assembly",
+      "venue": "bioRxiv",
+      "url": "https://doi.org/10.64898/2026.10.30.762954",
+      "resume_authors": "Schwämmle, T.<sup>&dagger;</sup>, <b>Diamant, N.<sup>&dagger;</sup></b>, Badayeva, Y., Kleinendorst, R., Kundaje, A., Krebs, A. R.",
+      "contribution": "Co-developed and benchmarked SMFNet; developed PRISM for model interpretation and extended SMFNet to Fiber-seq and GpC-only data.",
+      "doi": "10.64898/2026.10.30.762954",
+      "month": 10,
+      "equal_contributors": [
+        0,
+        1
+      ],
+      "sources": [
+        "https://github.com/kundajelab/SMFNet_paper_analysis_code"
+      ]
+    },
+    "heimbergCellAtlasFoundation2025": {
+      "match_title": "A Cell Atlas Foundation Model for Scalable Search of Similar Human Cells",
+      "match_doi": "10.1038/s41586-024-08411-y",
+      "title": "A cell atlas foundation model for scalable search of similar human cells",
+      "venue": "Nature",
+      "url": "https://www.biorxiv.org/content/10.1101/2023.07.18.549537",
+      "resume_authors": "Heimberg, G., Kuo, T., DePianto, D., Salem, O., Heigl, T., ...,\n        <b>Diamant, N.</b>, et al.",
+      "contribution": "Developed the method for interpreting cell-similarity predictions, later used in an internal tool; contributed to single-cell model training."
+    },
+    "diamantConformalizedDeepSplines2024": {
+      "match_title": "Conformalized Deep Splines for Optimal and Efficient Prediction Sets",
+      "match_doi": "",
+      "title": "Conformalized deep splines for optimal and efficient prediction sets",
+      "venue": "AISTATS",
+      "url": "https://arxiv.org/abs/2311.00774",
+      "resume_authors": "<b>Diamant, N.</b>, Hajiramezanali, E., Biancalani, T., Scalia, G.",
+      "contribution": "Designed and implemented a deep learning method for efficient prediction sets and conducted all experiments."
+    },
+    "diamantImprovingGraphGeneration2023": {
+      "match_title": "Improving Graph Generation by Restricting Graph Bandwidth",
+      "match_doi": "",
+      "title": "Improving graph generation by restricting graph bandwidth",
+      "venue": "ICML",
+      "url": "https://arxiv.org/abs/2301.10857",
+      "resume_authors": "<b>Diamant, N.</b>, Tseng, A., Chuang, K., Biancalani, T., Scalia, G.",
+      "contribution": "Designed and implemented bandwidth-constrained graph generation for small-molecule design and conducted all experiments."
+    },
+    "khurshidDeepLearnedRepresentations2024": {
+      "match_title": "Deep Learned Representations of the Resting 12-Lead Electrocardiogram to Predict at Peak Exercise",
+      "match_doi": "10.1093/eurjpc/zwad321",
+      "title": "Deep learned representations of the resting 12-lead electrocardiogram to predict V̇O₂ at peak exercise",
+      "sources": [
+        "https://doi.org/10.1093/eurjpc/zwad321"
+      ]
+    },
+    "khurshidECGDeepLearning2023": {
+      "match_title": "ECG Deep Learning Predicts Exercise Peak V̇O2, Cardiovascular Outcomes, and Future Death",
+      "match_doi": "",
+      "title": "ECG deep learning predicts exercise peak V̇O₂, cardiovascular outcomes, and future death",
+      "venue": "Journal of Electrocardiology (conference abstract)",
+      "doi": "10.1016/j.jelectrocard.2023.03.068",
+      "url": "https://doi.org/10.1016/j.jelectrocard.2023.03.068",
+      "month": 5,
+      "sources": [
+        "https://doi.org/10.1016/j.jelectrocard.2023.03.068"
+      ],
+      "publication_kind": "abstract"
+    },
+    "jinTxConformalControllingFalse2026": {
+      "match_title": "TxConformal: Controlling False Discoveries in AI-Driven Therapeutic Discovery",
+      "match_doi": "",
+      "doi": "10.64898/2026.04.27.721076",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.04.27.721076",
+      "month": 4,
+      "sources": [
+        "https://www.biorxiv.org/content/10.64898/2026.04.27.721076v1"
+      ]
+    },
+    "ueharaFeedbackEfficientOnline2024": {
+      "match_title": "Feedback Efficient Online Fine-Tuning of Diffusion Models",
+      "match_doi": "10.48550/arXiv.2402.16359",
+      "venue": "ICML",
+      "sources": [
+        "https://proceedings.mlr.press/v235/uehara24a.html"
+      ]
+    },
+    "grambowAccurateEfficientStructural2024": {
+      "match_title": "Accurate and Efficient Structural Ensemble Generation of Macrocyclic Peptides Using Internal Coordinate Diffusion",
+      "match_doi": "10.48550/arXiv.2305.19800",
+      "year": 2023,
+      "month": 5,
+      "sources": [
+        "https://arxiv.org/abs/2305.19800"
+      ],
+      "note": "Use first preprint posting year (2023), rather than the 2024 revision date."
+    },
+    "tsengGraphGUIDEInterpretableControllable2023": {
+      "match_title": "GraphGUIDE: Interpretable and Controllable Conditional Graph Generation with Discrete Bernoulli Diffusion",
+      "match_doi": "",
+      "url": "https://arxiv.org/abs/2302.03790",
+      "sources": [
+        "https://arxiv.org/abs/2302.03790"
+      ]
+    },
+    "tsengMechanisticallyInterpretableNeuralnetwork2024": {
+      "match_title": "A Mechanistically Interpretable Neural-Network Architecture for Discovery of Regulatory Genomics",
+      "match_doi": "",
+      "url": "https://openreview.net/forum?id=O3cxFYGEvw",
+      "sources": [
+        "https://openreview.net/pdf?id=O3cxFYGEvw"
+      ]
+    },
+    "atsango3DShapeSimilaritybasedContrastive2022": {
+      "match_title": "A 3D-Shape Similarity-Based Contrastive Approach to Molecular Representation Learning",
+      "match_doi": "",
+      "title": "A 3D-shape similarity-based contrastive approach to molecular representation learning",
+      "url": "https://arxiv.org/abs/2211.02130",
+      "sources": [
+        "https://arxiv.org/abs/2211.02130"
+      ]
+    },
+    "hajiramezanaliSTabSelfsupervisedLearning2022": {
+      "match_title": "STab: Self-Supervised Learning for Tabular Data",
+      "match_doi": "",
+      "title": "STab: self-supervised learning for tabular data",
+      "url": "https://table-representation-learning.github.io/assets/papers/stab_self_supervised_learning_.pdf",
+      "sources": [
+        "https://table-representation-learning.github.io/assets/papers/stab_self_supervised_learning_.pdf"
+      ]
+    }
+  },
+  "supplemental": [
+    {
+      "id": "diamantMMD2026",
+      "authors": [
+        "Diamant, Nathaniel L.",
+        "Trippe, Brian L."
+      ],
+      "year": 2026,
+      "month": 6,
+      "venue": "NeurIPS",
+      "doi": "10.48550/arXiv.2606.19496",
+      "sources": [
+        "https://arxiv.org/abs/2606.19496",
+        "https://neurips.cc/Downloads/2026"
+      ],
+      "equal_contributors": [],
+      "title": "Calibrating generative models to feature distributions with MMD finetuning",
+      "url": "https://arxiv.org/abs/2606.19496",
+      "resume_authors": "<b>Diamant, N. L.</b>, Trippe, B. L.",
+      "contribution": "Developed the MMD fine-tuning method and led all experiments to align generated molecules, protein structures, and DNA with target feature distributions."
+    },
+    {
+      "id": "shenDeepEVFI2025",
+      "authors": [
+        "Shen, Max W.",
+        "Diamant, Nathaniel",
+        "Helmling, Christina",
+        "Newland, Raymond",
+        "Lu, Ziqing",
+        "Fannjiang, Clara",
+        "Kelow, Simon",
+        "Frey, Nathan",
+        "Saremi, Saeed",
+        "Kelly, Ryan",
+        "Bonneau, Richard",
+        "Scalia, Gabriele",
+        "Cunningham, Christian",
+        "Biancalani, Tommaso"
+      ],
+      "year": 2025,
+      "month": 7,
+      "venue": "bioRxiv",
+      "doi": "10.1101/2025.07.22.666175",
+      "sources": [
+        "https://doi.org/10.1101/2025.07.22.666175",
+        "Co-first authorship confirmed by Nathaniel Diamant in this chat."
+      ],
+      "equal_contributors": [
+        0,
+        1
+      ],
+      "title": "Deep evolutionary fitness inference for variant nomination from directed evolution",
+      "url": "https://doi.org/10.1101/2025.07.22.666175",
+      "resume_authors": "Shen, M. W.<sup>&dagger;</sup>, <b>Diamant, N.<sup>&dagger;</sup></b>, Helmling, C., et al.",
+      "contribution": "Co-developed DeepEVFI, the deep learning method for inferring variant fitness from directed-evolution sequencing to guide binder selection."
+    },
+    {
+      "id": "smithCalibration2026",
+      "authors": [
+        "Smith, Henry D.",
+        "Diamant, Nathaniel L.",
+        "Trippe, Brian L."
+      ],
+      "year": 2026,
+      "month": 7,
+      "venue": "ICML",
+      "doi": "10.48550/arXiv.2510.10020",
+      "sources": [
+        "https://arxiv.org/abs/2510.10020"
+      ],
+      "equal_contributors": [],
+      "title": "Calibrating generative models to distributional constraints",
+      "url": "https://arxiv.org/abs/2510.10020",
+      "resume_authors": "Smith, H., <b>Diamant, N.</b>, Trippe, B.",
+      "contribution": "Extended the calibration method to LLMs and discrete diffusion models and evaluated its performance in both settings."
+    }
+  ]
+}

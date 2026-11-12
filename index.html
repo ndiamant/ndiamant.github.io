@@ -124,6 +124,36 @@
       height: 1px;
     }
 
+    .document-nav {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .document-nav [aria-current="page"] {
+      color: black;
+      font-weight: bold;
+      border-bottom: 1px solid;
+    }
+
+    .publication-year {
+      font-size: 16px;
+      margin: 18px 0 10px;
+    }
+
+    .publication,
+    .talk {
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    .publication h4,
+    .talk h3 {
+      font-size: 14px;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
     @media print {
       body {
         font-size: 10px;
@@ -136,8 +166,18 @@
       }
 
       #pic-link,
-      #pic {
+      #pic,
+      .document-nav {
         display: none;
+      }
+
+      .publication h4,
+      .talk h3 {
+        font-size: 11px;
+      }
+
+      .publication-year {
+        break-after: avoid;
       }
 
       #objective {
@@ -223,6 +263,11 @@
       </p>
     </div>
 
+    <nav class="document-nav" aria-label="Document version">
+      <a href="./" aria-current="page">Resume</a>
+      <a href="cv.html">CV</a>
+    </nav>
+
     <a id="pic-link" href="full.html" target="_blank" title="BIGGER">
       <span id="pic"></span>
     </a>
@@ -234,13 +279,12 @@
         <a href="https://briantrippe.com/">Brian Trippe</a>, working on
         pretraining and fine-tuning methods for generative models in biomedicine.
         Previously, I was an ML engineer at the Broad Institute in the <a
-          href="https://www.broadinstitute.org/ml4h">ML4H group</a> and a Senior AI Scientist at Genentech in <a
+          href="https://www.broadinstitute.org/ml4h">ML4H group</a> and a senior AI scientist at Genentech in <a
           href="https://github.com/Genentech/BRAID">BRAID</a>.
       </p>
       <p>
         I have led projects in small-molecule discovery, genomics, and clinical risk prediction,
         including experimentally validated research and scientific tools used at Genentech and the Broad Institute.
-        My work draws on ENCODE, UK Biobank, the PDB, and internal clinical and single-cell datasets.
       </p>
     </div>
 
@@ -250,13 +294,9 @@
       <dd>
         <h2 class="section">Education</h2>
         <h2>
-          PhD Computer Science - Stanford<span>Stanford, CA - 2024-Present</span>
+          PhD Computer Science - Stanford<span>Stanford, CA - 2024–present</span>
         </h2>
         <ul>
-          <li>
-            Developing novel generative modeling and fine-tuning methods for
-            biology (co-advised by Brian Trippe and Anshul Kundaje).
-          </li>
           <li>
             Stanford Graduate Fellow with three years of fellowship funding.
           </li>
@@ -284,6 +324,15 @@
       <dd>
         <h2 class="section">Experience</h2>
         <h2>
+          PhD Researcher - Stanford<span>Stanford, CA - 2024–present</span>
+        </h2>
+        <ul>
+          <li>
+            Developing generative modeling and fine-tuning methods for biology,
+            co-advised by Brian Trippe and Anshul Kundaje.
+          </li>
+        </ul>
+        <h2>
           Senior AI Scientist - Genentech Early Research<span>South SF, CA - 2022-2025</span>
         </h2>
         <ul>
@@ -303,7 +352,7 @@
           </li>
           <li>
             Designed a small-molecule selection algorithm responsible for hundreds
-            of synthesized molecules and several novel candidates.
+            of synthesized molecules and several candidates.
           </li>
         </ul>
         <h2>
@@ -314,7 +363,7 @@
           <li>
             Collaborated with clinical researchers on deep learning
             cardiovascular imaging and genetics applications using UK Biobank and Massachusetts General Hospital clinical
-            databases, resulting in two patents and improved disease understanding.
+            databases, resulting in two patents.
           </li>
           <li>
             Co-wrote and maintained an open-source TensorFlow framework for multimodal, multitask
@@ -332,109 +381,45 @@
             clinical and machine learning studies.
           </li>
         </ul>
-        <h2>
-          ML Engineering Intern - AdRoll<span>SF, CA - Summer 2018</span>
-        </h2>
-        <ul>
-          <li>
-            Implemented an inverse transform sampler for a statistical model of
-            advertising conversions used in a customer dashboard.
-          </li>
-        </ul>
-        <h2>ML Engineering Intern - Yelp<span>SF, CA - Summer 2017</span></h2>
-        <ul>
-          <li>
-            Implemented a spam photo filtering backend using Amazon Redshift,
-            serving millions of uses per day.
-          </li>
-        </ul>
+        <p><b>ML Engineering Intern:</b> AdRoll (summer 2018); Yelp (summer 2017).</p>
       </dd>
 
       <dd>
+        <!-- publications:start -->
         <h2 class="section">Selected Publications</h2>
-        <h2>
-          Calibrating Generative Models to Feature Distributions with MMD Finetuning<span> (SPIGM workshop at ICML),
-            2026</span>
-        </h2>
-        <b>Diamant, N.</b>, Trippe, B.
-        <ul>
-          <li>
-            Developed a fine-tuning method for incorporating <i>distributional</i> scientific domain knowledge into pretrained models
-            including diffusion models and LLMs, with applications in small-molecule, protein structure, and DNA
-            generation. Invented the method and ran all experiments.
-          </li>
-        </ul>
-        <h2>
-          TxConformal: Controlling False Discoveries in AI-Driven Therapeutic Discovery
-          <span>bioRxiv (under review), 2026</span>
-        </h2>
-        Jin, Y., Huang, K., <b>Diamant, N.</b>, et al.
-        <ul>
-          <li>
-            Statistically rigorous method for controlling false discovery rates in therapeutic discovery.
-            Co-designed and implemented DNA design experiments and led experimental validation of novel molecules.
-          </li>
-        </ul>
-        <h2>
-          Calibrating Generative Models to Distributional Constraints
-          <span>ICML, 2026</span>
-        </h2>
-        Smith, H., <b>Diamant, N.</b>, Trippe, B.
-        <ul>
-          <li>
-            Fine-tuning method for incorporating <i>moment-level</i> domain knowledge into pretrained models
-            including diffusion models and LLMs, with applications in protein structure, fairness-constrained text
-            generation, and image generation. Extended the method and ran experiments for LLMs and discrete diffusion models.
-          </li>
-        </ul>
-        <h2>
-          A Cell Atlas Foundation Model for Scalable Search of Similar Human
-          Cells<span>Nature, 2025</span>
-        </h2>
+        <p><sup>&dagger;</sup> Equal contribution.</p>
+        <h2>Calibrating generative models to feature distributions with MMD finetuning<span>NeurIPS, 2026</span></h2>
+        <b>Diamant, N. L.</b>, Trippe, B. L. &middot; <a href="https://arxiv.org/abs/2606.19496">Paper</a>
+        <ul><li>Developed the MMD fine-tuning method and led all experiments to align generated molecules, protein structures, and DNA with target feature distributions.</li></ul>
+        <h2>SMFNet reveals principles of combinatorial transcription factor assembly<span>bioRxiv, 2026</span></h2>
+        Schwämmle, T.<sup>&dagger;</sup>, <b>Diamant, N.<sup>&dagger;</sup></b>, Badayeva, Y., Kleinendorst, R., Kundaje, A., Krebs, A. R. &middot; <a href="https://doi.org/10.64898/2026.10.30.762954">Paper</a>
+        <ul><li>Co-developed and benchmarked SMFNet; developed PRISM for model interpretation and extended SMFNet to Fiber-seq and GpC-only data.</li></ul>
+        <h2>Deep evolutionary fitness inference for variant nomination from directed evolution<span>bioRxiv, 2025</span></h2>
+        Shen, M. W.<sup>&dagger;</sup>, <b>Diamant, N.<sup>&dagger;</sup></b>, Helmling, C., et al. &middot; <a href="https://doi.org/10.1101/2025.07.22.666175">Paper</a>
+        <ul><li>Co-developed DeepEVFI, the deep learning method for inferring variant fitness from directed-evolution sequencing to guide binder selection.</li></ul>
+        <h2>Calibrating generative models to distributional constraints<span>ICML, 2026</span></h2>
+        Smith, H., <b>Diamant, N.</b>, Trippe, B. &middot; <a href="https://arxiv.org/abs/2510.10020">Paper</a>
+        <ul><li>Extended the calibration method to LLMs and discrete diffusion models and evaluated its performance in both settings.</li></ul>
+        <h2>A cell atlas foundation model for scalable search of similar human cells<span>Nature, 2025</span></h2>
         Heimberg, G., Kuo, T., DePianto, D., Salem, O., Heigl, T., ...,
-        <b>Diamant, N.</b>, et al.
-        <ul>
-          <li>
-            Single-cell RNA-seq foundation model used for similarity search with wet-lab validation. I assisted with
-            training on the large-scale internal dataset and developed the
-            explainability method for interpreting the model's cell-similarity predictions, which later became the basis
-            for a follow-up study and an internal tool.
-          </li>
-        </ul>
-        <h2>
-          Conformalized Deep Splines for Optimal and Efficient Prediction
-          Sets<span>AISTATS, 2024</span>
-        </h2>
-        <b>Diamant, N.</b>, Hajiramezanali, E., Biancalani, T., Scalia, G.
-        <ul>
-          <li>Developed a deep learning uncertainty quantification method for approximating optimal prediction sets.
-            Invented the method and ran all experiments.</li>
-        </ul>
-        <h2>
-          Improving Graph Generation by Restricting Graph Bandwidth<span>ICML, 2023</span>
-        </h2>
-        <b>Diamant, N.</b>, Tseng, A., Chuang, K., Biancalani, T., Scalia, G.
-        <ul>
-          <li>Developed a deep learning method for generating higher-quality molecular graphs for
-            small-molecule design. Invented the method and ran all experiments.</li>
-        </ul>
-        <h2>
-          Patient Contrastive Learning: a Performant, Expressive, and
-          Practical Approach to Electrocardiogram Modeling<span>PLoS Comp Bio, 2022</span>
-        </h2>
-        <b>Diamant, N.</b>, Reinertsen, E., Song, S., Aguirre, A., Stultz, C.,
-        et al.
-        <ul>
-          <li>Developed a representation-learning method for EKGs used for downstream clinical risk prediction and genetic variant
-            studies. Invented the method and ran all experiments.</li>
-        </ul>
+        <b>Diamant, N.</b>, et al. &middot; <a href="https://www.biorxiv.org/content/10.1101/2023.07.18.549537">Paper</a>
+        <ul><li>Developed the method for interpreting cell-similarity predictions, later used in an internal tool; contributed to single-cell model training.</li></ul>
+        <h2>Conformalized deep splines for optimal and efficient prediction sets<span>AISTATS, 2024</span></h2>
+        <b>Diamant, N.</b>, Hajiramezanali, E., Biancalani, T., Scalia, G. &middot; <a href="https://arxiv.org/abs/2311.00774">Paper</a>
+        <ul><li>Designed and implemented a deep learning method for efficient prediction sets and conducted all experiments.</li></ul>
+        <h2>Improving graph generation by restricting graph bandwidth<span>ICML, 2023</span></h2>
+        <b>Diamant, N.</b>, Tseng, A., Chuang, K., Biancalani, T., Scalia, G. &middot; <a href="https://arxiv.org/abs/2301.10857">Paper</a>
+        <ul><li>Designed and implemented bandwidth-constrained graph generation for small-molecule design and conducted all experiments.</li></ul>
+        <!-- publications:end -->
       </dd>
+
+      <!-- cv-only-content -->
 
       <dd>
         <h2 class="section">Skills</h2>
         <ul>
           <li>
-            <b>Machine Learning:</b> PyTorch, TensorFlow, JAX, diffusion and generative models,
+            <b>Machine learning:</b> PyTorch, TensorFlow, JAX, diffusion and generative models,
             LLM fine-tuning, RL methods development, uncertainty quantification, conformal prediction, graph neural
             networks, representation learning.
           </li>
@@ -443,12 +428,9 @@
             regulatory genomics, protein structure, clinical imaging and genetics.
           </li>
           <li>
-            <b>Biomedical data:</b> ENCODE, PDB, UK Biobank, Mass General clinical data,
-            internal Genentech single-cell resources.
-          </li>
-          <li>
             <b>Engineering:</b> production Python, open-source ML codebases, data pipelines,
-            evaluation workflows, scientific tools.
+            evaluation workflows, scientific tools, coding agents, reusable skills for
+            research notes shared across projects.
           </li>
         </ul>
       </dd>
@@ -458,7 +440,7 @@
     <div class="clear"></div>
 
     <p id="last-updated" style="color: #999; font-size: 11px; text-align: right">
-      Last updated: November 11, 2026
+      Last updated: November 12, 2026
     </p>
   </div>
   <script type="text/javascript">

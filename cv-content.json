@@ -1,0 +1,24 @@
+{
+  "talks": [
+    {
+      "title": "Calibrating generative models to distributional constraints",
+      "venue": "Starkly Speaking",
+      "date": "January 19, 2026",
+      "copresenter": "Henry Smith",
+      "url": "https://groups.google.com/g/starkspeak/c/FjEuGlJeRKc",
+      "sources": [
+        "https://groups.google.com/g/starkspeak/c/FjEuGlJeRKc"
+      ]
+    },
+    {
+      "title": "No such thing as unlabeled: self-supervised learning on medical data",
+      "venue": "Broad Institute MIA seminar",
+      "date": "October 13, 2021",
+      "url": "https://www.broadinstitute.org/talks/no-such-thing-unlabeled-self-supervised-learning-medical-data",
+      "sources": [
+        "https://www.broadinstitute.org/talks/no-such-thing-unlabeled-self-supervised-learning-medical-data",
+        "https://www.broadinstitute.org/talks/search/mia?field_speaker_name=Diamant&title=&body=&field_talks_semester=All"
+      ]
+    }
+  ]
+}

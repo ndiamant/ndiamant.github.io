@@ -1,0 +1,708 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+  <script type="text/javascript" src="d3/d3.js"></script>
+  <script type="text/javascript" src="animation-utils.js"></script>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Nathaniel Diamant — CV</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="stylesheet" type="text/css"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" />
+  <style type="text/css">
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font:
+        12px "JetBrains Mono",
+        monospace;
+      line-height: 18px;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    .clear {
+      clear: both;
+    }
+
+    #page-wrap {
+      width: 800px;
+      margin: 40px auto 60px;
+    }
+
+    #pic {
+      float: right;
+    }
+
+    h1 {
+      margin: 0 0 16px 0;
+      padding: 0 0 16px 0;
+      font-size: 42px;
+      font-weight: bold;
+      letter-spacing: -2px;
+      border-bottom: 1px solid #999;
+    }
+
+    h2.section {
+      font-size: 25px;
+      margin: 0 0 6px 0;
+      position: relative;
+      border-bottom: 1px solid #999;
+      padding: 0 0 8px 0;
+      font-style: normal;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 6px 6px 0;
+      font-style: normal;
+      line-height: 1.1;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    h2 span {
+      font-style: italic;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      color: #999;
+      font-weight: normal;
+      white-space: nowrap;
+      margin-left: 12px;
+    }
+
+    p {
+      margin: 0 0 16px 0;
+    }
+
+    a {
+      color: #999;
+      text-decoration: none;
+      border-bottom: 1px dotted #999;
+    }
+
+    a:hover {
+      border-bottom-style: solid;
+      color: black;
+    }
+
+    ul {
+      margin: 0 0 10px 17px;
+    }
+
+    li {
+      margin: 0 0 0px 0px;
+    }
+
+    #objective {
+      width: 550px;
+      float: left;
+    }
+
+    #objective p {
+      font-family: "JetBrains Mono", monospace;
+      font-style: italic;
+      color: #666;
+      line-height: 1.2;
+    }
+
+    dd {
+      display: block;
+    }
+
+    dd.clear {
+      margin: 0;
+      height: 1px;
+    }
+
+    .document-nav {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .document-nav [aria-current="page"] {
+      color: black;
+      font-weight: bold;
+      border-bottom: 1px solid;
+    }
+
+    .publication-year {
+      font-size: 16px;
+      margin: 18px 0 10px;
+    }
+
+    .publication,
+    .talk {
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    .publication h4,
+    .talk h3 {
+      font-size: 14px;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    @media print {
+      body {
+        font-size: 10px;
+        line-height: 15px;
+      }
+
+      #page-wrap {
+        width: auto;
+        margin: 0;
+      }
+
+      #pic-link,
+      #pic,
+      .document-nav {
+        display: none;
+      }
+
+      .publication h4,
+      .talk h3 {
+        font-size: 11px;
+      }
+
+      .publication-year {
+        break-after: avoid;
+      }
+
+      #objective {
+        width: auto;
+        float: none;
+      }
+
+      a {
+        color: black;
+        border-bottom: none;
+      }
+
+      h1 {
+        font-size: 28px;
+        letter-spacing: -1px;
+      }
+
+      h2.section {
+        font-size: 18px;
+      }
+
+      h2 {
+        font-size: 13px;
+      }
+
+      h2 span {
+        font-size: 11px;
+      }
+
+      #last-updated {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 840px) {
+      #page-wrap {
+        width: auto;
+        margin: 20px 16px 60px;
+      }
+
+      #objective {
+        width: auto;
+        float: none;
+      }
+
+      h1 {
+        font-size: min(9vw, 42px);
+        letter-spacing: -0.05em;
+      }
+
+      h2 {
+        display: block;
+      }
+
+      h2 span {
+        display: block;
+        margin-left: 0;
+        white-space: normal;
+      }
+
+      #last-updated {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="page-wrap">
+    <div id="contact-info" class="vcard">
+      <h1 class="fn">Nathaniel Diamant</h1>
+
+      <p>
+        Email:
+        <a class="email" href="mailto:nate@nathanieldiamant.com">nate@nathanieldiamant.com</a><br />
+        Website:
+        <a class="email" href="https://nathanieldiamant.com">nathanieldiamant.com</a><br />
+        GitHub: <a href="https://github.com/ndiamant">github.com/ndiamant</a><br />
+        Publications:
+        <a href="https://scholar.google.com/citations?user=JYKeQIoAAAAJ&amp;hl=en">Google Scholar</a><br />
+        LinkedIn:
+        <a href="https://www.linkedin.com/in/nathaniel-diamant-6b35b0106">nathaniel-diamant</a>
+      </p>
+    </div>
+
+    <nav class="document-nav" aria-label="Document version">
+      <a href="./">Resume</a>
+      <a href="cv.html" aria-current="page">CV</a>
+    </nav>
+
+    <a id="pic-link" href="full.html" target="_blank" title="BIGGER">
+      <span id="pic"></span>
+    </a>
+
+    <div id="objective">
+      <p>
+        I am a CS PhD student at Stanford, applying ML and software engineering to the life sciences since 2019.
+        I am co-advised by <a href="https://kundajelab.github.io/">Anshul Kundaje</a> and
+        <a href="https://briantrippe.com/">Brian Trippe</a>, working on
+        pretraining and fine-tuning methods for generative models in biomedicine.
+        Previously, I was an ML engineer at the Broad Institute in the <a
+          href="https://www.broadinstitute.org/ml4h">ML4H group</a> and a senior AI scientist at Genentech in <a
+          href="https://github.com/Genentech/BRAID">BRAID</a>.
+      </p>
+      <p>
+        I have led projects in small-molecule discovery, genomics, and clinical risk prediction,
+        including experimentally validated research and scientific tools used at Genentech and the Broad Institute.
+      </p>
+    </div>
+
+    <div class="clear"></div>
+
+    <dl>
+      <dd>
+        <h2 class="section">Education</h2>
+        <h2>
+          PhD Computer Science - Stanford<span>Stanford, CA - 2024–present</span>
+        </h2>
+        <ul>
+          <li>
+            Stanford Graduate Fellow with three years of fellowship funding.
+          </li>
+          <li>
+            Coursework in information theory, measure theory, SDEs, game
+            theory.
+          </li>
+        </ul>
+        <h2>
+          BS Computer Science and Math - Harvey Mudd College<span>Claremont, CA - 2015-2019</span>
+        </h2>
+        <ul>
+          <li>
+            GPA: 3.87, dean's list all eight semesters, graduated with high
+            distinction and math departmental honors.
+          </li>
+          <li>
+            Henry A. Krieger Prize for Outstanding Promise in the Field of
+            Probability, Statistics, or Operations Research (1-2 per
+            graduating class).
+          </li>
+        </ul>
+      </dd>
+
+      <dd>
+        <h2 class="section">Experience</h2>
+        <h2>
+          PhD Researcher - Stanford<span>Stanford, CA - 2024–present</span>
+        </h2>
+        <ul>
+          <li>
+            Developing generative modeling and fine-tuning methods for biology,
+            co-advised by Brian Trippe and Anshul Kundaje.
+          </li>
+        </ul>
+        <h2>
+          Senior AI Scientist - Genentech Early Research<span>South SF, CA - 2022-2025</span>
+        </h2>
+        <ul>
+          <li>
+            Developed and implemented graph deep learning,
+            semi-supervised learning, uncertainty quantification, and
+            generative modeling methods for small-molecule, macrocyclic
+            peptide, single-cell RNA-seq, and regulatory genomic applications.
+          </li>
+          <li>
+            Received the gRED Recognition Award (top 10% of research employees) in both
+            eligible years.
+          </li>
+          <li>
+            Developed a deep learning statistical inference method for peptide selection;
+            experimentally validated 10-fold stronger binding relative to expert-selected peptides.
+          </li>
+          <li>
+            Designed a small-molecule selection algorithm responsible for hundreds
+            of synthesized molecules and several candidates.
+          </li>
+        </ul>
+        <h2>
+          ML Engineer II - Broad Institute Machine Learning for Health
+          Group<span>Cambridge, MA - 2019-2022</span>
+        </h2>
+        <ul>
+          <li>
+            Collaborated with clinical researchers on deep learning
+            cardiovascular imaging and genetics applications using UK Biobank and Massachusetts General Hospital clinical
+            databases, resulting in two patents.
+          </li>
+          <li>
+            Co-wrote and maintained an open-source TensorFlow framework for multimodal, multitask
+            clinical deep learning used across the ML4H group for projects in cardiovascular
+            imaging, risk prediction, and genetic analysis.
+          </li>
+        </ul>
+        <h2>
+          Research Affiliate (part-time) - MIT Computational Cardiovascular
+          Research Group<span>Cambridge, MA - 2019-2020</span>
+        </h2>
+        <ul>
+          <li>
+            Developed and published an EKG foundation model that supported subsequent
+            clinical and machine learning studies.
+          </li>
+        </ul>
+        <p><b>ML Engineering Intern:</b> AdRoll (summer 2018); Yelp (summer 2017).</p>
+      </dd>
+
+      <dd>
+        <!-- publications:start -->
+        <h2 class="section">Publications</h2>
+        <p><sup>&dagger;</sup> Equal contribution.</p>
+        <h3 class="publication-year">2026</h3>
+        <article class="publication">
+          <h4>SMFNet reveals principles of combinatorial transcription factor assembly</h4>
+          <div>Schwämmle, T.<sup>&dagger;</sup>, <b>Diamant, N.<sup>&dagger;</sup></b>, Badayeva, Y., Kleinendorst, R., Kundaje, A., Krebs, A. R.</div>
+          <div><i>bioRxiv</i>, 2026 &middot; <a href="https://doi.org/10.64898/2026.10.30.762954">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Calibrating generative models to distributional constraints</h4>
+          <div>Smith, H. D., <b>Diamant, N. L.</b>, Trippe, B. L.</div>
+          <div><i>ICML</i>, 2026 &middot; <a href="https://arxiv.org/abs/2510.10020">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Deep-learning-based virtual screening of antibacterial compounds</h4>
+          <div>Scalia, G., Rutherford, S. T., Lu, Z., Buchholz, K. R., Skelton, N., Chuang, K., <b>Diamant, N.</b>, Hütter, J. C., Luescher, J. M., Miu, A., Blaney, J., Gendelev, L., Skippington, E., Zynda, G., Dickson, N., Koziarski, M., Bengio, Y., Regev, A., Tan, M. W., Biancalani, T.</div>
+          <div><i>Nature Biotechnology</i>, 2026 &middot; <a href="https://doi.org/10.1038/s41587-025-02814-6">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Calibrating generative models to feature distributions with MMD finetuning</h4>
+          <div><b>Diamant, N. L.</b>, Trippe, B. L.</div>
+          <div><i>NeurIPS</i>, 2026 &middot; <a href="https://arxiv.org/abs/2606.19496">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Decoding sequence determinants of gene expression in diverse cellular and disease states</h4>
+          <div>Lal, A., Karollus, A., Gunsalus, L., Garfield, D., Nair, S., Tseng, A. M., Gordon, M. G., Blischak, J., Van De Geijn, B., Bhangale, T., Collier, J. L., <b>Diamant, N.</b>, Biancalani, T., Corrada Bravo, H., Scalia, G., Eraslan, G.</div>
+          <div><i>Nature Methods</i>, 2026 &middot; <a href="https://doi.org/10.1038/s41592-026-03102-0">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Learning multi-cellular representations of single-cell transcriptomics data enables characterization of patient-level disease states</h4>
+          <div>Liu, T., De Brouwer, E., Verma, A., Missarova, A., Kuo, T., <b>Diamant, N.</b>, Wang, H., Hao, M., Biancalani, T., Bravo, H. C., Scalia, G., Regev, A., Heimberg, G.</div>
+          <div><i>Cell Systems</i>, 2026 &middot; <a href="https://doi.org/10.1016/j.cels.2026.101570">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Scoring gene importance by interpreting single-cell foundation models</h4>
+          <div>Gold, M. P., Reyes, M., <b>Diamant, N.</b>, Kuo, T., Hajiramezanali, E., Newburger, J. W., Son, M. B. F., Lee, P. Y., Scalia, G., BenTaieb, A., Kapadia, S. B., Tripathi, A., Bravo, H. C., Heimberg, G., Biancalani, T.</div>
+          <div><i>Nature Biotechnology</i>, 2026 &middot; <a href="https://doi.org/10.1038/s41587-026-03112-5">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>TxConformal: controlling false discoveries in AI-driven therapeutic discovery</h4>
+          <div>Jin, Y., Huang, K., <b>Diamant, N.</b>, Buchholz, K. R., Rutherford, S. T., Skelton, N., Biancalani, T., Scalia, G., Leskovec, J., Candès, E. J.</div>
+          <div><i>bioRxiv</i>, 2026 &middot; <a href="https://www.biorxiv.org/content/10.64898/2026.04.27.721076">Paper</a></div>
+        </article>
+        <h3 class="publication-year">2025</h3>
+        <article class="publication">
+          <h4>Nona: a unifying multimodal masking framework for functional genomics</h4>
+          <div>Nair, S., Hajiramezanali, E., Tseng, A., <b>Diamant, N.</b>, Hingerl, J., Lal, A., Biancalani, T., Bravo, H. C., Scalia, G., Eraslan, G.</div>
+          <div><i>bioRxiv</i>, 2025 &middot; <a href="https://doi.org/10.1101/2025.11.06.687036">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Deep evolutionary fitness inference for variant nomination from directed evolution</h4>
+          <div>Shen, M. W.<sup>&dagger;</sup>, <b>Diamant, N.<sup>&dagger;</sup></b>, Helmling, C., Newland, R., Lu, Z., Fannjiang, C., Kelow, S., Frey, N., Saremi, S., Kelly, R., Bonneau, R., Scalia, G., Cunningham, C., Biancalani, T.</div>
+          <div><i>bioRxiv</i>, 2025 &middot; <a href="https://doi.org/10.1101/2025.07.22.666175">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>A cell atlas foundation model for scalable search of similar human cells</h4>
+          <div>Heimberg, G., Kuo, T., DePianto, D. J., Salem, O., Heigl, T., <b>Diamant, N.</b>, Scalia, G., Biancalani, T., Turley, S. J., Rock, J. R., Corrada Bravo, H., Kaminker, J., Vander Heiden, J. A., Regev, A.</div>
+          <div><i>Nature</i>, 2025 &middot; <a href="https://www.biorxiv.org/content/10.1101/2023.07.18.549537">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Unsupervised deep learning of electrocardiograms enables scalable human disease profiling</h4>
+          <div>Friedman, S. F., Khurshid, S., Venn, R. A., Wang, X., <b>Diamant, N.</b>, Di Achille, P., Weng, L. C., Choi, S. H., Reeder, C., Pirruccello, J. P., Singh, P., Lau, E. S., Philippakis, A., Anderson, C. D., Maddah, M., Batra, P., Ellinor, P. T., Ho, J. E., Lubitz, S. A.</div>
+          <div><i>npj Digital Medicine</i>, 2025 &middot; <a href="https://doi.org/10.1038/s41746-024-01418-9">Paper</a></div>
+        </article>
+        <h3 class="publication-year">2024</h3>
+        <article class="publication">
+          <h4>Feedback efficient online fine-tuning of diffusion models</h4>
+          <div>Uehara, M., Zhao, Y., Black, K., Hajiramezanali, E., Scalia, G., <b>Diamant, N. L.</b>, Tseng, A. M., Levine, S., Biancalani, T.</div>
+          <div><i>ICML</i>, 2024 &middot; <a href="https://arxiv.org/abs/2402.16359">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Conformalized deep splines for optimal and efficient prediction sets</h4>
+          <div><b>Diamant, N.</b>, Hajiramezanali, E., Biancalani, T., Scalia, G.</div>
+          <div><i>AISTATS</i>, 2024 &middot; <a href="https://arxiv.org/abs/2311.00774">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>A mechanistically interpretable neural-network architecture for discovery of regulatory genomics</h4>
+          <div>Tseng, A. M., Eraslan, G., <b>Diamant, N. L.</b>, Biancalani, T., Scalia, G.</div>
+          <div><i>ICLR workshop on Machine Learning for Genomics Explorations</i>, 2024 &middot; <a href="https://openreview.net/forum?id=O3cxFYGEvw">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Fine-tuning of continuous-time diffusion models as entropy-regularized control</h4>
+          <div>Uehara, M., Zhao, Y., Black, K., Hajiramezanali, E., Scalia, G., <b>Diamant, N. L.</b>, Tseng, A. M., Biancalani, T., Levine, S.</div>
+          <div><i>arXiv</i>, 2024 &middot; <a href="https://arxiv.org/abs/2402.15194">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Deep learned representations of the resting 12-lead electrocardiogram to predict V̇O₂ at peak exercise</h4>
+          <div>Khurshid, S., Churchill, T. W., <b>Diamant, N.</b>, Di Achille, P., Reeder, C., Singh, P., Friedman, S. F., Wasfy, M. M., Alba, G. A., Maron, B. A., Systrom, D. M., Wertheim, B. M., Ellinor, P. T., Ho, J. E., Baggish, A. L., Batra, P., Lubitz, S. A., Guseh, J. S.</div>
+          <div><i>European Journal of Preventive Cardiology</i>, 2024 &middot; <a href="https://doi.org/10.1093/eurjpc/zwad321">Paper</a></div>
+        </article>
+        <h3 class="publication-year">2023</h3>
+        <article class="publication">
+          <h4>Genetic susceptibility to atrial fibrillation identified via deep learning of 12-lead electrocardiograms</h4>
+          <div>Wang, X., Khurshid, S., Choi, S. H., Friedman, S., Weng, L. C., Reeder, C., Pirruccello, J. P., Singh, P., Lau, E. S., Venn, R., <b>Diamant, N.</b>, Di Achille, P., Philippakis, A., Anderson, C. D., Ho, J. E., Ellinor, P. T., Batra, P., Lubitz, S. A.</div>
+          <div><i>Circulation: Genomic and Precision Medicine</i>, 2023 &middot; <a href="https://doi.org/10.1161/CIRCGEN.122.003808">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Identifying high risk clinical phenogroups of pulmonary hypertension through a clustering analysis</h4>
+          <div>Rambarat, P., Zern, E. K., Wang, D., Roshandelpoor, A., Zarbafian, S., Liu, E. E., Wang, J. K., McNeill, J. N., Andrews, C. T., Pomerantsev, E. V., <b>Diamant, N.</b>, Batra, P., Lubitz, S. A., Picard, M. H., Ho, J. E.</div>
+          <div><i>PLOS ONE</i>, 2023 &middot; <a href="https://doi.org/10.1371/journal.pone.0290553">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Improving graph generation by restricting graph bandwidth</h4>
+          <div><b>Diamant, N. L.</b>, Tseng, A. M., Chuang, K. V., Biancalani, T., Scalia, G.</div>
+          <div><i>ICML</i>, 2023 &middot; <a href="https://arxiv.org/abs/2301.10857">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Complex preferences for different convergent priors in discrete graph diffusion</h4>
+          <div>Tseng, A. M., <b>Diamant, N.</b>, Biancalani, T., Scalia, G.</div>
+          <div><i>arXiv</i>, 2023 &middot; <a href="https://arxiv.org/abs/2306.02957">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Accurate and efficient structural ensemble generation of macrocyclic peptides using internal coordinate diffusion</h4>
+          <div>Grambow, C. A., Weir, H., <b>Diamant, N. L.</b>, Scalia, G., Biancalani, T., Chuang, K. V.</div>
+          <div><i>arXiv</i>, 2023 &middot; <a href="https://arxiv.org/abs/2305.19800">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>GraphGUIDE: interpretable and controllable conditional graph generation with discrete Bernoulli diffusion</h4>
+          <div>Tseng, A. M., <b>Diamant, N. L.</b>, Biancalani, T., Scalia, G.</div>
+          <div><i>ICLR workshop on Machine Learning for Drug Discovery</i>, 2023 &middot; <a href="https://arxiv.org/abs/2302.03790">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Artificial intelligence–enabled classification of hypertrophic heart diseases using electrocardiograms</h4>
+          <div>Haimovich, J. S., <b>Diamant, N.</b>, Khurshid, S., Di Achille, P., Reeder, C., Friedman, S., Singh, P., Spurlock, W., Ellinor, P. T., Philippakis, A., Batra, P., Ho, J. E., Lubitz, S. A.</div>
+          <div><i>Cardiovascular Digital Health Journal</i>, 2023 &middot; <a href="https://doi.org/10.1016/j.cvdhj.2023.03.001">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>BMI-adjusted adipose tissue volumes exhibit depot-specific and divergent associations with cardiometabolic diseases</h4>
+          <div>Agrawal, S., Klarqvist, M. D. R., <b>Diamant, N.</b>, Stanley, T. L., Ellinor, P. T., Mehta, N. N., Philippakis, A., Ng, K., Claussnitzer, M., Grinspoon, S. K., Batra, P., Khera, A. V.</div>
+          <div><i>Nature Communications</i>, 2023 &middot; <a href="https://doi.org/10.1038/s41467-022-35704-5">Paper</a></div>
+        </article>
+        <h3 class="publication-year">2022</h3>
+        <article class="publication">
+          <h4>A 3D-shape similarity-based contrastive approach to molecular representation learning</h4>
+          <div>Atsango, A., <b>Diamant, N. L.</b>, Lu, Z., Biancalani, T., Scalia, G., Chuang, K. V.</div>
+          <div><i>NeurIPS workshop on AI for Science: Progress and Promises</i>, 2022 &middot; <a href="https://arxiv.org/abs/2211.02130">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Conditional diffusion with less explicit guidance via model predictive control</h4>
+          <div>Shen, M. W., Hajiramezanali, E., Scalia, G., Tseng, A., <b>Diamant, N.</b>, Biancalani, T., Loukas, A.</div>
+          <div><i>arXiv</i>, 2022 &middot; <a href="https://arxiv.org/abs/2210.12192">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>STab: self-supervised learning for tabular data</h4>
+          <div>Hajiramezanali, E., <b>Diamant, N. L.</b>, Scalia, G., Shen, M. W.</div>
+          <div><i>NeurIPS workshop on Table Representation Learning</i>, 2022 &middot; <a href="https://table-representation-learning.github.io/assets/papers/stab_self_supervised_learning_.pdf">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Deep learning on resting electrocardiogram to identify impaired heart rate recovery</h4>
+          <div><b>Diamant, N.</b>, Di Achille, P., Weng, L. C., Lau, E. S., Khurshid, S., Friedman, S., Reeder, C., Singh, P., Wang, X., Sarma, G., Ghadessi, M., Mielke, J., Elci, E., Kryukov, I., Eilken, H. M., Derix, A., Ellinor, P. T., Anderson, C. D., Philippakis, A. A., Batra, P., Lubitz, S. A., Ho, J. E.</div>
+          <div><i>Cardiovascular Digital Health Journal</i>, 2022 &middot; <a href="https://doi.org/10.1016/j.cvdhj.2022.06.001">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Silhouette images enable estimation of body fat distribution and associated cardiometabolic risk</h4>
+          <div>Klarqvist, M. D. R., Agrawal, S., <b>Diamant, N.</b>, Ellinor, P. T., Philippakis, A., Ng, K., Batra, P., Khera, A. V.</div>
+          <div><i>npj Digital Medicine</i>, 2022 &middot; <a href="https://doi.org/10.1038/s41746-022-00654-1">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Inherited basis of visceral, abdominal subcutaneous and gluteofemoral fat depots</h4>
+          <div>Agrawal, S., Wang, M., Klarqvist, M. D. R., Smith, K., Shin, J., Dashti, H., <b>Diamant, N.</b>, Choi, S. H., Jurgens, S. J., Ellinor, P. T., Philippakis, A., Claussnitzer, M., Ng, K., Udler, M. S., Batra, P., Khera, A. V.</div>
+          <div><i>Nature Communications</i>, 2022 &middot; <a href="https://doi.org/10.1038/s41467-022-30931-2">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Cohort design and natural language processing to reduce bias in electronic health records research</h4>
+          <div>Khurshid, S., Reeder, C., Harrington, L. X., Singh, P., Sarma, G., Friedman, S. F., Di Achille, P., <b>Diamant, N.</b>, Cunningham, J. W., Turner, A. C., Lau, E. S., Haimovich, J. S., Al-Alusi, M. A., Wang, X., Klarqvist, M. D. R., Ashburner, J. M., Diedrich, C., Ghadessi, M., Mielke, J., Eilken, H. M., McElhinney, A., Derix, A., Atlas, S. J., Ellinor, P. T., Philippakis, A. A., Anderson, C. D., Ho, J. E., Batra, P., Lubitz, S. A.</div>
+          <div><i>npj Digital Medicine</i>, 2022 &middot; <a href="https://doi.org/10.1038/s41746-022-00590-0">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>A deep learning model for inferring elevated pulmonary capillary wedge pressures from the 12-lead electrocardiogram</h4>
+          <div>Schlesinger, D. E., <b>Diamant, N.</b>, Raghu, A., Reinertsen, E., Young, K., Batra, P., Pomerantsev, E., Stultz, C. M.</div>
+          <div><i>JACC: Advances</i>, 2022 &middot; <a href="https://doi.org/10.1016/j.jacadv.2022.100003">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Patient contrastive learning: a performant, expressive, and practical approach to electrocardiogram modeling</h4>
+          <div><b>Diamant, N.</b>, Reinertsen, E., Song, S., Aguirre, A. D., Stultz, C. M., Batra, P.</div>
+          <div><i>PLOS Computational Biology</i>, 2022 &middot; <a href="https://doi.org/10.1371/journal.pcbi.1009862">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>ECG-based deep learning and clinical risk factors to predict atrial fibrillation</h4>
+          <div>Khurshid, S., Friedman, S., Reeder, C., Di Achille, P., <b>Diamant, N.</b>, Singh, P., Harrington, L. X., Wang, X., Al-Alusi, M. A., Sarma, G., Foulkes, A. S., Ellinor, P. T., Anderson, C. D., Ho, J. E., Philippakis, A. A., Batra, P., Lubitz, S. A.</div>
+          <div><i>Circulation</i>, 2022 &middot; <a href="https://doi.org/10.1161/CIRCULATIONAHA.121.057480">Paper</a></div>
+        </article>
+        <h3 class="publication-year">2021</h3>
+        <article class="publication">
+          <h4>Deep learning to predict cardiac magnetic resonance–derived left ventricular mass and hypertrophy from 12-lead ECGs</h4>
+          <div>Khurshid, S., Friedman, S., Pirruccello, J. P., Di Achille, P., <b>Diamant, N.</b>, Anderson, C. D., Ellinor, P. T., Batra, P., Ho, J. E., Philippakis, A. A., Lubitz, S. A.</div>
+          <div><i>Circulation: Cardiovascular Imaging</i>, 2021 &middot; <a href="https://doi.org/10.1161/CIRCIMAGING.120.012281">Paper</a></div>
+        </article>
+        <article class="publication">
+          <h4>Deep learning to estimate cardiac magnetic resonance–derived left ventricular mass</h4>
+          <div>Khurshid, S., Friedman, S. F., Pirruccello, J. P., Di Achille, P., <b>Diamant, N.</b>, Anderson, C. D., Ellinor, P. T., Batra, P., Ho, J. E., Philippakis, A. A., Lubitz, S. A.</div>
+          <div><i>Cardiovascular Digital Health Journal</i>, 2021 &middot; <a href="https://doi.org/10.1016/j.cvdhj.2021.03.001">Paper</a></div>
+        </article>
+        <h3 class="publication-year">2020</h3>
+        <article class="publication">
+          <h4>Physiology as a lingua franca for clinical machine learning</h4>
+          <div>Sarma, G. P., Reinertsen, E., Aguirre, A., Anderson, C., Batra, P., Choi, S. H., Achille, P. D., <b>Diamant, N.</b>, Ellinor, P., Emdin, C., Fahed, A. C., Friedman, S., Harrington, L., Ho, J. E., Khera, A. V., Khurshid, S., Klarqvist, M., Lubitz, S., Philippakis, A., Pirruccello, J., Reeder, C., Stultz, C., Westover, B.</div>
+          <div><i>Patterns</i>, 2020 &middot; <a href="https://doi.org/10.1016/j.patter.2020.100017">Paper</a></div>
+        </article>
+        <h2 class="section">Conference Abstracts</h2>
+        <h3 class="publication-year">2023</h3>
+        <article class="publication">
+          <h4>ECG deep learning predicts exercise peak V̇O₂, cardiovascular outcomes, and future death</h4>
+          <div>Khurshid, S., Churchill, T. W., <b>Diamant, N.</b>, Di Achille, P., Reeder, C., Singh, P., Wasfy, M., Alba, G. A., Maron, B. A., Systrom, D. M.</div>
+          <div><i>Journal of Electrocardiology (conference abstract)</i>, 2023 &middot; <a href="https://doi.org/10.1016/j.jelectrocard.2023.03.068">Paper</a></div>
+        </article>
+        <!-- publications:end -->
+      </dd>
+
+      <dd>
+        <h2 class="section">Selected Talks</h2>
+        <article class="talk">
+          <h3>Calibrating generative models to distributional constraints</h3>
+          <div>Starkly Speaking, January 19, 2026. With Henry Smith. &middot; <a href="https://groups.google.com/g/starkspeak/c/FjEuGlJeRKc">Details</a></div>
+        </article>
+        <article class="talk">
+          <h3>No such thing as unlabeled: self-supervised learning on medical data</h3>
+          <div>Broad Institute MIA seminar, October 13, 2021 &middot; <a href="https://www.broadinstitute.org/talks/no-such-thing-unlabeled-self-supervised-learning-medical-data">Details</a></div>
+        </article>
+      </dd>
+
+      <dd>
+        <h2 class="section">Skills</h2>
+        <ul>
+          <li>
+            <b>Machine learning:</b> PyTorch, TensorFlow, JAX, diffusion and generative models,
+            LLM fine-tuning, RL methods development, uncertainty quantification, conformal prediction, graph neural
+            networks, representation learning.
+          </li>
+          <li>
+            <b>Life sciences:</b> small-molecule and peptide discovery, single-cell RNA-seq,
+            regulatory genomics, protein structure, clinical imaging and genetics.
+          </li>
+          <li>
+            <b>Engineering:</b> production Python, open-source ML codebases, data pipelines,
+            evaluation workflows, scientific tools, coding agents, reusable skills for
+            research notes shared across projects.
+          </li>
+        </ul>
+      </dd>
+
+    </dl>
+
+    <div class="clear"></div>
+
+    <p id="last-updated" style="color: #999; font-size: 11px; text-align: right">
+      Last updated: November 12, 2026
+    </p>
+  </div>
+  <script type="text/javascript">
+    var r = 9;
+    var n = 10;
+
+    var pageWrap = document.getElementById("page-wrap");
+    var objEl = document.getElementById("objective");
+    var isMobile = window.innerWidth <= 840;
+    var w, h;
+    if (isMobile) {
+      var contactInfo = document.getElementById("contact-info");
+      var picLink = document.getElementById("pic-link");
+      var contactP = contactInfo.querySelector("p");
+      contactInfo.insertBefore(picLink, contactP);
+      w = 120;
+      h = Math.round(contactP.getBoundingClientRect().height);
+    } else {
+      var gap = 16;
+      w = Math.round(
+        pageWrap.getBoundingClientRect().width -
+        objEl.getBoundingClientRect().width -
+        gap,
+      );
+      h = Math.round(objEl.getBoundingClientRect().height);
+    }
+
+    var svg = d3
+      .select("#pic")
+      .append("svg")
+      .attr("height", h)
+      .attr("width", w)
+      .style("display", "block")
+      .style("overflow", "hidden");
+
+    var nextX = makeWalker(20, r, w);
+    var nextY = makeWalker(20, r, h);
+    var data = makeColorData(n);
+    d3.selectAll("h2.section").style("color", data[4][1]);
+
+    var rect = svg
+      .selectAll("rect")
+      .data(data)
+      .enter()
+      //.append("circle")
+      //.attr("cx", x)
+      //.attr("cy", y)
+      //.attr("r", r)
+      .append("rect")
+      .attr("width", r)
+      .attr("height", r)
+      .attr("x", 20)
+      .attr("y", 20)
+      .attr("fill", function (d) {
+        return d[1];
+      })
+      .transition()
+      .delay(function (d) {
+        return d[0];
+      })
+      .duration(1000)
+      .on("start", function repeat() {
+        d3.active(this)
+          .attr("y", nextY())
+          .transition()
+          .attr("x", nextX())
+          .transition()
+          .on("start", repeat);
+      });
+  </script>
+</body>
+
+</html>
