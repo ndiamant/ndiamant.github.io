@@ -2,28 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <script src="d3/d3.js"></script>
   </head>
   <body>
     <p><input type="text" id="word" /></p>
     <script>
       var h = window.innerHeight - 40;
       var w = window.innerWidth - 40;
-      var svg = d3
-        .select("body")
-        .append("svg")
-        .attr("height", h)
-        .attr("width", w);
-
-      d3.select("#word").on("input", function () {
-        update(this.value);
-      });
-
-      function update(word) {
-        svg.selectAll("*").remove();
-        var sw = word.slice(0, 10);
-        draw(w / 2, h / 2, 1 - Math.floor(w / h), 0.7 * Math.max(w, h), sw, 1);
+      function append(parent, tag, attrs) {
+        const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
+        parent.append(element);
+        return element;
       }
+
+      const svg = append(document.body, "svg", { width: w, height: h });
+      document.getElementById("word").addEventListener("input", function () {
+        svg.replaceChildren();
+        const word = this.value.slice(0, 10);
+        draw(w / 2, h / 2, 1 - Math.floor(w / h), 0.7 * Math.max(w, h), word, 1);
+      });
 
       function draw(x, y, prev_orientation, prev_length, sw, blessed) {
         if (sw.length == 0) {
@@ -34,43 +31,19 @@
         var l = prev_length / 1.6;
         var b = l * 0.2;
         var o = (prev_orientation + 1) % 2;
-        var group = svg
-          .append("g")
-          .attr(
-            "transform",
-            "translate(" + x + "," + y + ")rotate(" + 180 * (choice % 2) + ")",
-          );
-        if (o == 1) {
-          group
-            .append("rect")
-            .attr("width", l / 2)
-            .attr("height", b)
-            .attr("y", -b / 2)
-            .attr("x", -l / 2);
-          group
-            .append("rect")
-            .attr("width", l / 2)
-            .attr("y", -b / 2)
-            .attr("height", b)
-            .style("fill", "rgb(" + 255 * blessed + ",0,0)");
-          draw(x - l / 2, y, o, l, sw, blessed * (choice % 2));
-          draw(x + l / 2, y, o, l, sw, blessed * (1 - (choice % 2)));
-        } else {
-          group
-            .append("rect")
-            .attr("width", b)
-            .attr("x", -b / 2)
-            .attr("y", -l / 2)
-            .attr("height", l / 2);
-          group
-            .append("rect")
-            .attr("width", b)
-            .attr("x", -b / 2)
-            .attr("height", l / 2)
-            .style("fill", "rgb(" + 255 * blessed + ",0,0)");
-          draw(x, y - l / 2, o, l, sw, blessed * (choice % 2));
-          draw(x, y + l / 2, o, l, sw, blessed * (1 - (choice % 2)));
-        }
+        const group = append(svg, "g", {
+          transform: `translate(${x},${y}) rotate(${180 * (choice % 2)})`,
+        });
+        const horizontal = o === 1;
+        const width = horizontal ? l / 2 : b;
+        const height = horizontal ? b : l / 2;
+        const dx = horizontal ? width : 0;
+        const dy = horizontal ? 0 : height;
+        const rect = { width, height, x: horizontal ? 0 : -b / 2, y: horizontal ? -b / 2 : 0 };
+        append(group, "rect", { ...rect, x: rect.x - dx, y: rect.y - dy });
+        append(group, "rect", { ...rect, fill: blessed ? "red" : "black" });
+        draw(x - dx, y - dy, o, l, sw, blessed * (choice % 2));
+        draw(x + dx, y + dy, o, l, sw, blessed * (1 - (choice % 2)));
       }
     </script>
   </body>

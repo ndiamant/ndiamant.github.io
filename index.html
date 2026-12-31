@@ -3,8 +3,7 @@
 <html lang="en">
 
 <head>
-  <script type="text/javascript" src="d3/d3.js"></script>
-  <script type="text/javascript" src="animation-utils.js"></script>
+  <script defer src="animation.js?v=4"></script>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -268,8 +267,8 @@
       <a href="cv.html">CV</a>
     </nav>
 
-    <a id="pic-link" href="full.html" target="_blank" title="BIGGER">
-      <span id="pic"></span>
+    <a id="pic-link" href="full.html" target="_blank" title="BIGGER" aria-label="Open full-screen animation">
+      <canvas id="pic" aria-hidden="true"></canvas>
     </a>
 
     <div id="objective">
@@ -419,77 +418,6 @@
       Last updated: December 30, 2026
     </p>
   </div>
-  <script type="text/javascript">
-    var r = 9;
-    var n = 10;
-
-    var pageWrap = document.getElementById("page-wrap");
-    var objEl = document.getElementById("objective");
-    var isMobile = window.innerWidth <= 840;
-    var w, h;
-    if (isMobile) {
-      var contactInfo = document.getElementById("contact-info");
-      var picLink = document.getElementById("pic-link");
-      var contactP = contactInfo.querySelector("p");
-      contactInfo.insertBefore(picLink, contactP);
-      w = 120;
-      h = Math.round(contactP.getBoundingClientRect().height);
-    } else {
-      var gap = 16;
-      w = Math.round(
-        pageWrap.getBoundingClientRect().width -
-        objEl.getBoundingClientRect().width -
-        gap,
-      );
-      h = Math.round(objEl.getBoundingClientRect().height);
-    }
-
-    var svg = d3
-      .select("#pic")
-      .append("svg")
-      .attr("height", h)
-      .attr("width", w)
-      .style("display", "block")
-      .style("overflow", "hidden");
-
-    var nextX = makeWalker(20, r, w);
-    var nextY = makeWalker(20, r, h);
-    var data = makeColorData(n);
-    var accent = data[4][1];
-    var rgb = d3.rgb(accent);
-    var isGrey = rgb.r === rgb.g && rgb.g === rgb.b;
-    d3.selectAll("h2.section").style("color", isGrey ? "black" : accent);
-
-    var rect = svg
-      .selectAll("rect")
-      .data(data)
-      .enter()
-      //.append("circle")
-      //.attr("cx", x)
-      //.attr("cy", y)
-      //.attr("r", r)
-      .append("rect")
-      .attr("width", r)
-      .attr("height", r)
-      .attr("x", 20)
-      .attr("y", 20)
-      .attr("fill", function (d) {
-        return d[1];
-      })
-      .transition()
-      .delay(function (d) {
-        return d[0];
-      })
-      .duration(1000)
-      .on("start", function repeat() {
-        d3.active(this)
-          .attr("y", nextY())
-          .transition()
-          .attr("x", nextX())
-          .transition()
-          .on("start", repeat);
-      });
-  </script>
 </body>
 
 </html>
