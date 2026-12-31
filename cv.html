@@ -274,17 +274,13 @@
 
     <div id="objective">
       <p>
-        I am a CS PhD student at Stanford, applying ML and software engineering to the life sciences since 2019.
-        I am co-advised by <a href="https://kundajelab.github.io/">Anshul Kundaje</a> and
-        <a href="https://briantrippe.com/">Brian Trippe</a>, working on
-        pretraining and fine-tuning methods for generative models in biomedicine.
-        Previously, I was an ML engineer at the Broad Institute in the <a
-          href="https://www.broadinstitute.org/ml4h">ML4H group</a> and a senior AI scientist at Genentech in <a
-          href="https://github.com/Genentech/BRAID">BRAID</a>.
-      </p>
-      <p>
-        I have led projects in small-molecule discovery, genomics, and clinical risk prediction,
-        including experimentally validated research and scientific tools used at Genentech and the Broad Institute.
+        I am a CS PhD student at Stanford, co-advised by
+        <a href="https://kundajelab.github.io/">Anshul Kundaje</a> and
+        <a href="https://briantrippe.com/">Brian Trippe</a>.
+        I study how to train generative models to capture the complexity of biological systems
+        and fine-tune them with new experimental data.
+        Previously, I was a senior AI scientist at Genentech and an ML engineer at the Broad Institute,
+        where my work led to experimentally validated results and scientific software used by other researchers.
       </p>
     </div>
 
@@ -607,32 +603,12 @@
         </article>
       </dd>
 
-      <dd>
-        <h2 class="section">Skills</h2>
-        <ul>
-          <li>
-            <b>Machine learning:</b> PyTorch, TensorFlow, JAX, diffusion and generative models,
-            LLM fine-tuning, RL methods development, uncertainty quantification, conformal prediction, graph neural
-            networks, representation learning.
-          </li>
-          <li>
-            <b>Life sciences:</b> small-molecule and peptide discovery, single-cell RNA-seq,
-            regulatory genomics, protein structure, clinical imaging and genetics.
-          </li>
-          <li>
-            <b>Engineering:</b> production Python, open-source ML codebases, data pipelines,
-            evaluation workflows, scientific tools, coding agents, reusable skills for
-            research notes shared across projects.
-          </li>
-        </ul>
-      </dd>
-
     </dl>
 
     <div class="clear"></div>
 
     <p id="last-updated" style="color: #999; font-size: 11px; text-align: right">
-      Last updated: November 12, 2026
+      Last updated: December 30, 2026
     </p>
   </div>
   <script type="text/javascript">
@@ -671,7 +647,10 @@
     var nextX = makeWalker(20, r, w);
     var nextY = makeWalker(20, r, h);
     var data = makeColorData(n);
-    d3.selectAll("h2.section").style("color", data[4][1]);
+    var accent = data[4][1];
+    var rgb = d3.rgb(accent);
+    var isGrey = rgb.r === rgb.g && rgb.g === rgb.b;
+    d3.selectAll("h2.section").style("color", isGrey ? "black" : accent);
 
     var rect = svg
       .selectAll("rect")

@@ -29,7 +29,7 @@
       "venue": "bioRxiv",
       "url": "https://doi.org/10.64898/2026.10.30.762954",
       "resume_authors": "Schwämmle, T.<sup>&dagger;</sup>, <b>Diamant, N.<sup>&dagger;</sup></b>, Badayeva, Y., Kleinendorst, R., Kundaje, A., Krebs, A. R.",
-      "contribution": "Co-developed and benchmarked SMFNet; developed PRISM for model interpretation and extended SMFNet to Fiber-seq and GpC-only data.",
+      "contribution": "Co-developed and benchmarked SMFNet, a discrete diffusion model for single-molecule genomics data. Developed PRISM to quantify how changes in DNA sequence affect SMFNet’s predictions for individual molecules.",
       "doi": "10.64898/2026.10.30.762954",
       "month": 10,
       "equal_contributors": [
@@ -56,7 +56,7 @@
       "venue": "AISTATS",
       "url": "https://arxiv.org/abs/2311.00774",
       "resume_authors": "<b>Diamant, N.</b>, Hajiramezanali, E., Biancalani, T., Scalia, G.",
-      "contribution": "Designed and implemented a deep learning method for efficient prediction sets and conducted all experiments."
+      "contribution": "Designed a neural network that predicts a probability density function for each input as a spline. Implemented batched spline evaluation in PyTorch."
     },
     "diamantImprovingGraphGeneration2023": {
       "match_title": "Improving Graph Generation by Restricting Graph Bandwidth",
@@ -65,7 +65,7 @@
       "venue": "ICML",
       "url": "https://arxiv.org/abs/2301.10857",
       "resume_authors": "<b>Diamant, N.</b>, Tseng, A., Chuang, K., Biancalani, T., Scalia, G.",
-      "contribution": "Designed and implemented bandwidth-constrained graph generation for small-molecule design and conducted all experiments."
+      "contribution": "Designed and implemented a bandwidth constraint in PyTorch Geometric to reduce the number of candidate edges during graph generation, with applications to small-molecule design."
     },
     "khurshidDeepLearnedRepresentations2024": {
       "match_title": "Deep Learned Representations of the Resting 12-Lead Electrocardiogram to Predict at Peak Exercise",
@@ -170,7 +170,7 @@
       "title": "Calibrating generative models to feature distributions with MMD finetuning",
       "url": "https://arxiv.org/abs/2606.19496",
       "resume_authors": "<b>Diamant, N. L.</b>, Trippe, B. L.",
-      "contribution": "Developed the MMD fine-tuning method and led all experiments to align generated molecules, protein structures, and DNA with target feature distributions."
+      "contribution": "Developed MMD fine-tuning, a general method for matching the distribution of features in generated samples to a target distribution. Led experiments on molecules, protein structures, and DNA."
     },
     {
       "id": "shenDeepEVFI2025",
@@ -205,7 +205,7 @@
       "title": "Deep evolutionary fitness inference for variant nomination from directed evolution",
       "url": "https://doi.org/10.1101/2025.07.22.666175",
       "resume_authors": "Shen, M. W.<sup>&dagger;</sup>, <b>Diamant, N.<sup>&dagger;</sup></b>, Helmling, C., et al.",
-      "contribution": "Co-developed DeepEVFI, the deep learning method for inferring variant fitness from directed-evolution sequencing to guide binder selection."
+      "contribution": "Co-developed DeepEVFI, a deep learning method for inferring variant fitness from directed-evolution sequencing to guide binder selection."
     },
     {
       "id": "smithCalibration2026",
@@ -225,7 +225,7 @@
       "title": "Calibrating generative models to distributional constraints",
       "url": "https://arxiv.org/abs/2510.10020",
       "resume_authors": "Smith, H., <b>Diamant, N.</b>, Trippe, B.",
-      "contribution": "Extended the calibration method to LLMs and discrete diffusion models and evaluated its performance in both settings."
+      "contribution": "Adapted a calibration method from continuous-space diffusion for use with autoregressive LLMs and discrete diffusion models, then evaluated it on both."
     }
   ]
 }

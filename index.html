@@ -274,17 +274,13 @@
 
     <div id="objective">
       <p>
-        I am a CS PhD student at Stanford, applying ML and software engineering to the life sciences since 2019.
-        I am co-advised by <a href="https://kundajelab.github.io/">Anshul Kundaje</a> and
-        <a href="https://briantrippe.com/">Brian Trippe</a>, working on
-        pretraining and fine-tuning methods for generative models in biomedicine.
-        Previously, I was an ML engineer at the Broad Institute in the <a
-          href="https://www.broadinstitute.org/ml4h">ML4H group</a> and a senior AI scientist at Genentech in <a
-          href="https://github.com/Genentech/BRAID">BRAID</a>.
-      </p>
-      <p>
-        I have led projects in small-molecule discovery, genomics, and clinical risk prediction,
-        including experimentally validated research and scientific tools used at Genentech and the Broad Institute.
+        I am a CS PhD student at Stanford, co-advised by
+        <a href="https://kundajelab.github.io/">Anshul Kundaje</a> and
+        <a href="https://briantrippe.com/">Brian Trippe</a>.
+        I study how to train generative models to capture the complexity of biological systems
+        and fine-tune them with new experimental data.
+        Previously, I was a senior AI scientist at Genentech and an ML engineer at the Broad Institute,
+        where my work led to experimentally validated results and scientific software used by other researchers.
       </p>
     </div>
 
@@ -390,57 +386,37 @@
         <p><sup>&dagger;</sup> Equal contribution.</p>
         <h2>Calibrating generative models to feature distributions with MMD finetuning<span>NeurIPS, 2026</span></h2>
         <b>Diamant, N. L.</b>, Trippe, B. L. &middot; <a href="https://arxiv.org/abs/2606.19496">Paper</a>
-        <ul><li>Developed the MMD fine-tuning method and led all experiments to align generated molecules, protein structures, and DNA with target feature distributions.</li></ul>
+        <ul><li>Developed MMD fine-tuning, a general method for matching the distribution of features in generated samples to a target distribution. Led experiments on molecules, protein structures, and DNA.</li></ul>
         <h2>SMFNet reveals principles of combinatorial transcription factor assembly<span>bioRxiv, 2026</span></h2>
         Schwämmle, T.<sup>&dagger;</sup>, <b>Diamant, N.<sup>&dagger;</sup></b>, Badayeva, Y., Kleinendorst, R., Kundaje, A., Krebs, A. R. &middot; <a href="https://doi.org/10.64898/2026.10.30.762954">Paper</a>
-        <ul><li>Co-developed and benchmarked SMFNet; developed PRISM for model interpretation and extended SMFNet to Fiber-seq and GpC-only data.</li></ul>
+        <ul><li>Co-developed and benchmarked SMFNet, a discrete diffusion model for single-molecule genomics data. Developed PRISM to quantify how changes in DNA sequence affect SMFNet’s predictions for individual molecules.</li></ul>
         <h2>Deep evolutionary fitness inference for variant nomination from directed evolution<span>bioRxiv, 2025</span></h2>
         Shen, M. W.<sup>&dagger;</sup>, <b>Diamant, N.<sup>&dagger;</sup></b>, Helmling, C., et al. &middot; <a href="https://doi.org/10.1101/2025.07.22.666175">Paper</a>
-        <ul><li>Co-developed DeepEVFI, the deep learning method for inferring variant fitness from directed-evolution sequencing to guide binder selection.</li></ul>
+        <ul><li>Co-developed DeepEVFI, a deep learning method for inferring variant fitness from directed-evolution sequencing to guide binder selection.</li></ul>
         <h2>Calibrating generative models to distributional constraints<span>ICML, 2026</span></h2>
         Smith, H., <b>Diamant, N.</b>, Trippe, B. &middot; <a href="https://arxiv.org/abs/2510.10020">Paper</a>
-        <ul><li>Extended the calibration method to LLMs and discrete diffusion models and evaluated its performance in both settings.</li></ul>
+        <ul><li>Adapted a calibration method from continuous-space diffusion for use with autoregressive LLMs and discrete diffusion models, then evaluated it on both.</li></ul>
         <h2>A cell atlas foundation model for scalable search of similar human cells<span>Nature, 2025</span></h2>
         Heimberg, G., Kuo, T., DePianto, D., Salem, O., Heigl, T., ...,
         <b>Diamant, N.</b>, et al. &middot; <a href="https://www.biorxiv.org/content/10.1101/2023.07.18.549537">Paper</a>
         <ul><li>Developed the method for interpreting cell-similarity predictions, later used in an internal tool; contributed to single-cell model training.</li></ul>
         <h2>Conformalized deep splines for optimal and efficient prediction sets<span>AISTATS, 2024</span></h2>
         <b>Diamant, N.</b>, Hajiramezanali, E., Biancalani, T., Scalia, G. &middot; <a href="https://arxiv.org/abs/2311.00774">Paper</a>
-        <ul><li>Designed and implemented a deep learning method for efficient prediction sets and conducted all experiments.</li></ul>
+        <ul><li>Designed a neural network that predicts a probability density function for each input as a spline. Implemented batched spline evaluation in PyTorch.</li></ul>
         <h2>Improving graph generation by restricting graph bandwidth<span>ICML, 2023</span></h2>
         <b>Diamant, N.</b>, Tseng, A., Chuang, K., Biancalani, T., Scalia, G. &middot; <a href="https://arxiv.org/abs/2301.10857">Paper</a>
-        <ul><li>Designed and implemented bandwidth-constrained graph generation for small-molecule design and conducted all experiments.</li></ul>
+        <ul><li>Designed and implemented a bandwidth constraint in PyTorch Geometric to reduce the number of candidate edges during graph generation, with applications to small-molecule design.</li></ul>
         <!-- publications:end -->
       </dd>
 
       <!-- cv-only-content -->
-
-      <dd>
-        <h2 class="section">Skills</h2>
-        <ul>
-          <li>
-            <b>Machine learning:</b> PyTorch, TensorFlow, JAX, diffusion and generative models,
-            LLM fine-tuning, RL methods development, uncertainty quantification, conformal prediction, graph neural
-            networks, representation learning.
-          </li>
-          <li>
-            <b>Life sciences:</b> small-molecule and peptide discovery, single-cell RNA-seq,
-            regulatory genomics, protein structure, clinical imaging and genetics.
-          </li>
-          <li>
-            <b>Engineering:</b> production Python, open-source ML codebases, data pipelines,
-            evaluation workflows, scientific tools, coding agents, reusable skills for
-            research notes shared across projects.
-          </li>
-        </ul>
-      </dd>
 
     </dl>
 
     <div class="clear"></div>
 
     <p id="last-updated" style="color: #999; font-size: 11px; text-align: right">
-      Last updated: November 12, 2026
+      Last updated: December 30, 2026
     </p>
   </div>
   <script type="text/javascript">
@@ -479,7 +455,10 @@
     var nextX = makeWalker(20, r, w);
     var nextY = makeWalker(20, r, h);
     var data = makeColorData(n);
-    d3.selectAll("h2.section").style("color", data[4][1]);
+    var accent = data[4][1];
+    var rgb = d3.rgb(accent);
+    var isGrey = rgb.r === rgb.g && rgb.g === rgb.b;
+    d3.selectAll("h2.section").style("color", isGrey ? "black" : accent);
 
     var rect = svg
       .selectAll("rect")

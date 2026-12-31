@@ -75,7 +75,7 @@ and generated changes, then push through the repository's GitHub Pages workflow.
 | `publication-overrides.json` | Persistent bibliographic corrections, missing papers, links, authorship annotations, selection order, and contribution statements. |
 | `cv-content.json` | Selected Talks and their dates, venues, copresenters, and verification links; shown only in the CV. |
 | `publications.json` | Generated publication dataset; inspect it, but make corrections upstream. |
-| `index.html` | Shared layout, education, experience, skills, and styles. Its marked publications block is generated. |
+| `index.html` | Shared layout, education, experience, and styles. Its marked publications block is generated. |
 | `cv.html` | Generated CV view. Edit shared content in `index.html`, then rebuild. |
 | `scripts/build_publications.py` | Import, normalization, validation, and HTML generation. |
 | `scripts/test_build_publications.py` | Import integrity and correction-preservation tests. |
